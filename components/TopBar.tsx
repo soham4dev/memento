@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useAuth } from '@/lib/store'
 import { Moon, Sun } from 'lucide-react'
 import { useState, useEffect } from 'react'

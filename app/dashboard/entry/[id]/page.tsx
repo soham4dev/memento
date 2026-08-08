@@ -114,7 +114,7 @@ export default function EntryPage() {
         </div>
 
         {/* Extracted Entities */}
-        {entry && (entry.extractedPeople?.length || entry.extractedThemes?.length || entry.extractedEmotions?.length) > 0 && (
+        {((entry.extractedPeople?.length ?? 0) || (entry.extractedThemes?.length ?? 0) || (entry.extractedEmotions?.length ?? 0)) > 0 && (
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-slate-700">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
               What the AI found

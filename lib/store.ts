@@ -26,10 +26,10 @@ interface AppState {
 export const useAuth = create<AuthState>((set) => ({
   user: mockUser,
   isAuthenticated: true,
-  login: (email: string, password: string) => {
+  login: (_email: string, _password: string) => {
     set({ user: mockUser, isAuthenticated: true })
   },
-  signup: (email: string, password: string) => {
+  signup: (_email: string, _password: string) => {
     set({ user: mockUser, isAuthenticated: true })
   },
   logout: () => {

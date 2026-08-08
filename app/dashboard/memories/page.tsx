@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useAppStore } from '@/lib/store'
-import { format, formatDistanceToNow } from 'date-fns'
+import { format } from 'date-fns'
 import { Heart, Calendar, TrendingUp, Users } from 'lucide-react'
 
 export default function MemoriesPage() {
@@ -38,7 +38,7 @@ export default function MemoriesPage() {
 
     const people = new Map()
     const themes = new Map()
-    let totalMood = {}
+    const totalMood: Record<string, number> = {}
 
     yearEntries.forEach((entry) => {
       entry.extractedPeople?.forEach((person) => {
@@ -246,7 +246,7 @@ export default function MemoriesPage() {
                       </p>
                       {person.mentionContexts.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-3">
-                          {person.mentionContexts.slice(0, 3).map((context, i) => (
+                          {person.mentionContexts.slice(0, 3).map((context: string, i: number) => (
                             <span
                               key={i}
                               className="text-xs px-2 py-1 bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300 rounded"

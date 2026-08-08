@@ -92,7 +92,7 @@ export default function PeoplePage() {
                         Common contexts:
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {person.mentionContexts.slice(0, 5).map((context, i) => (
+                        {person.mentionContexts.slice(0, 5).map((context: string, i: number) => (
                           <span
                             key={i}
                             className="px-2 py-1 bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300 text-xs rounded"
@@ -111,7 +111,7 @@ export default function PeoplePage() {
                         Emotions in entries:
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {person.emotions.slice(0, 5).map((emotion, i) => (
+                        {person.emotions.slice(0, 5).map((emotion: string, i: number) => (
                           <span
                             key={i}
                             className="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded"

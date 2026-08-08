@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAppStore, useAuth } from '@/lib/store'
-import { generateId, formatDate } from '@/lib/utils'
+import { generateId } from '@/lib/utils'
+import { format } from 'date-fns'
 import { Heart, Save, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
@@ -40,9 +41,9 @@ export default function WritePage() {
     setIsSaving(true)
 
     // Simulate AI processing
-    const extractedPeople = []
-    const extractedThemes = []
-    const extractedEmotions = []
+    const extractedPeople: any[] = []
+    const extractedThemes: any[] = []
+    const extractedEmotions: any[] = []
 
     // Simple keyword extraction (in real app, this would be AI-powered)
     if (content.toLowerCase().includes('sarah')) {
@@ -98,7 +99,7 @@ export default function WritePage() {
           </Link>
           <div>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              {formatDate(new Date())}
+              {format(new Date(), 'MMMM dd, yyyy')}
             </p>
             <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
               {wordCount} words • {characterCount} characters
